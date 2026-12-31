@@ -1,0 +1,14 @@
+# Claude given the same table and the tidy CSV (eval/realpapers.py), copied from the session that ran it.
+# Run on an earlier version of that script. Not rerun: it needs paid model calls.
+
+## paper A (2026-12-23T03:17 UTC)
+claude haiku, run 1          errors:  46 caught   0 passed   0 unsettled | correct:  46 passed   0 accused   0 unsettled |   31.7s $0.006
+claude haiku, run 2          errors:  45 caught   1 passed   0 unsettled | correct:  46 passed   0 accused   0 unsettled |   29.5s $0.005
+claude haiku, run 3          errors:  46 caught   0 passed   0 unsettled | correct:  46 passed   0 accused   0 unsettled |   28.4s $0.005
+claude sonnet, run 1         errors:  46 caught   0 passed   0 unsettled | correct:  46 passed   0 accused   0 unsettled |   29.8s $0.087
+
+## paper B (2026-12-23T03:23 UTC)
+claude haiku, run 1          errors:  85 caught   0 passed   0 unsettled | correct:  85 passed   0 accused   0 unsettled |   54.8s $0.014
+claude haiku, run 2          errors:  85 caught   0 passed   0 unsettled | correct:  85 passed   0 accused   0 unsettled |   57.9s $0.009
+claude haiku, run 3          errors:  85 caught   0 passed   0 unsettled | correct:  85 passed   0 accused   0 unsettled |   47.4s $0.008
+claude sonnet, run 1         errors:  85 caught   0 passed   0 unsettled | correct:  85 passed   0 accused   0 unsettled |   75.8s $0.417

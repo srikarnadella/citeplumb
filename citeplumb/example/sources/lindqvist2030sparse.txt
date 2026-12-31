@@ -1,0 +1,3 @@
+Sparse Indexing for Key Lookups (a fictional paper written for this demo).
+On read-heavy workloads, sparse indexing reduced median query latency by 48 percent.
+On write-heavy workloads we observed no measurable improvement.

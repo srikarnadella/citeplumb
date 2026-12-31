@@ -1,0 +1,4 @@
+{"ablation": [
+  {"model": "no-augment", "dataset": "CIFAR-10", "accuracy": 0.8055},
+  {"model": "no-attention", "dataset": "CIFAR-10", "accuracy": 0.8170}
+]}

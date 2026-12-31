@@ -1,0 +1,11 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/derived.py
+number        n   traced   ambig  flagged  sentence
+correct     482   100.0%    0.0%     0.0%  {a} improves {k} on {d} by {v} points over {b}.
+made up     483     0.0%    0.0%   100.0%  {a} improves {k} on {d} by {v} points over {b}.
+correct     487   100.0%    0.0%     0.0%  On {d}, {a} gives a {v}% relative improvement in {k} over {b}.
+made up     487     0.0%    0.0%   100.0%  On {d}, {a} gives a {v}% relative improvement in {k} over {b}.
+correct     484    97.3%    2.7%     0.0%  On {d}, {a} raises {k} by {v} points.
+made up     487     0.8%    3.7%    95.5%  On {d}, {a} raises {k} by {v} points.
+correct     487     0.0%  100.0%     0.0%  Our changes yield a gain of {v} points on {d}.
+made up     484     0.0%   28.3%    71.7%  Our changes yield a gain of {v} points on {d}.

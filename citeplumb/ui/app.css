@@ -1,0 +1,65 @@
+@font-face{font-family:"Schibsted Grotesk";src:url(/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(/fonts/martian-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+/* the specimen: a planted error from the example, traced to the cell it really came from */
+.trail p{text-wrap:balance;font-size:1.5rem;line-height:1.28;font-weight:600;letter-spacing:-.018em}
+.trail p b{font-weight:800;border-bottom:3px solid currentColor}
+.numeral{height:14rem;margin-top:.75rem}
+.trail .place{display:grid;grid-template-columns:1fr 1.35fr 1fr;margin:1.75rem 0 1rem 12%;border:2px solid var(--on-flood);background:var(--flood)}
+.trail .place div{padding:.45rem .6rem;border-right:1px solid var(--on-flood);font:500 .75rem/1.5 var(--mono)}
+.trail .place div:last-child{border:0}.trail .place .here{background:var(--on-flood);color:var(--flood);font-weight:700}
+.trail .place span{display:block;font-size:.6875rem;font-weight:500}
+.trail .found .label{background:var(--flood);padding:.35rem .5rem}
+.trail .found{display:flex;flex-wrap:wrap;align-items:center;margin-left:12%}
+.held{padding:4.25rem 4.75rem 4.5rem 5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.held.lines{height:min(26rem,46vh)}
+.drop{cursor:pointer;min-height:13rem}
+.drop:hover:not(.over){background:var(--sheet)}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:-4px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop h2 small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--mute)}
+.drop>.mute{margin-bottom:.75rem;max-width:52ch}
+.slot{margin-top:auto;align-self:stretch;border:1px dashed var(--edge);background:var(--sheet);padding:.875rem 1rem;font-weight:600}
+.slot u{text-underline-offset:.2em;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+#clear{position:absolute;right:2rem;top:.5rem;font-size:.875rem;min-height:0}
+#add{border:0;grid-template-columns:repeat(3,minmax(0,1fr))}#add .cell{padding-inline:1.5rem}#add .cell:first-child{padding-left:2rem}#add .cell:nth-child(3){padding-right:2rem}
+#claude p{flex:1 1 20rem}#claude code{display:inline-block;padding:.4rem .6rem;border:1px dashed var(--edge);user-select:all}
+#plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 4rem;background:var(--sheet)}
+.plan-main{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem}
+#summary{font-size:1.0625rem;margin-bottom:.5rem}
+.plan-side{display:flex;flex-direction:column;gap:1rem}
+#versions{border:0;padding:0;margin:0;min-width:0;max-width:52ch}#versions legend{font-weight:600;padding:0}#versions p{font-size:.875rem;margin:.25rem 0 .5rem}
+#version-list .check{align-items:center}#version-list input{margin:0}
+#version-list{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;overflow-wrap:anywhere}#version-list details{flex-basis:100%}#version-list details .check{display:inline-flex;margin:0 1.25rem .4rem 0}
+.check{display:flex;gap:.6rem;align-items:flex-start}.check input{margin:.3rem 0 0;width:1rem;height:1rem;flex:none}
+.settings{display:flex;flex-direction:column;gap:.75rem;padding:.75rem 0;margin-bottom:.5rem}
+.settings label{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.settings select{min-width:0;max-width:60%}input[type=number]{width:6rem}
+#privacy{margin-top:.75rem}
+#notes,#warnings{padding-left:1.1rem;margin:0;font-size:.875rem;overflow-wrap:anywhere}
+#notes:empty,#warnings:empty{display:none}#warnings{margin-top:.75rem}
+.need{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--line);padding:.6rem 0}
+.need:first-of-type{margin-top:.75rem}
+.need>div{min-width:0;flex:1 1 14rem;overflow-wrap:anywhere}
+#progress .say>*{max-width:100%}
+progress{appearance:none;width:100%;height:1rem;border:1px solid var(--on-flood);background:none;color:var(--on-flood)}
+progress::-webkit-progress-bar{background:none}progress::-webkit-progress-value{background:var(--on-flood);transition:width .3s}
+progress::-moz-progress-bar{background:var(--on-flood)}
+@media (max-width:44rem){#plan{grid-template-columns:minmax(0,1fr)}#clear{right:1.25rem;top:1.1rem}
+.held{padding:2.5rem 2.5rem 2.75rem 2.75rem}.held.lines{height:12rem}}
+.slot .link{min-height:0;padding:0;font-weight:600;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.2em}
+.pick{font-size:1.0625rem}.pick:has(:disabled){color:var(--mute)}.plan-main .btn{margin-top:.5rem}
+.covered{margin-top:.75rem;font-weight:600}
+.six{grid-template-columns:repeat(3,minmax(0,.8fr)) repeat(3,minmax(0,1.15fr))}
+.six button{padding-inline:1rem}
+.help{display:grid;gap:.75rem;max-width:75ch;padding-top:1rem}
+.traces{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.traces path{fill:none;stroke:var(--c);stroke-width:1.25}
+.traces rect{fill:var(--c)}
+@media (prefers-reduced-motion:no-preference){
+.reveal .traces path{stroke-dasharray:1;animation:trace .7s cubic-bezier(.16,1,.3,1) .7s both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media (max-width:60rem){#add{grid-template-columns:minmax(0,1fr)}#add .cell:nth-child(n){padding-inline:2rem;min-height:0}#add .cell+.cell{border-left:0;border-top:1px solid var(--line)}
+.six{grid-template-columns:repeat(3,minmax(0,1fr));position:static}.six button:nth-child(4){border-left:0}.six button:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:44rem){#add .cell:nth-child(n){padding:1.25rem}.six button,.six button:first-child,.six button:last-child{padding-inline:.75rem}.six button:first-child{grid-column:auto}
+.six button:nth-child(2),.six button:nth-child(3){border-top:0;border-left:1px solid var(--line)}.six button:nth-child(5),.six button:nth-child(6){border-left:1px solid var(--line)}.six button{flex-wrap:wrap}
+.numeral{height:9rem}.trail p{font-size:1.1875rem}.trail .place,.trail .found{margin-left:0}.trail .place{grid-template-columns:1fr 1.2fr 3.75rem}.trail .place div{min-width:0;padding-inline:.4rem;font-size:.6875rem}.trail .place span{font-size:.625rem}}

@@ -1,0 +1,2 @@
+model=ours dataset=CIFAR-10 epoch=90 train_loss=0.2143 val_accuracy=0.8519
+model=baseline dataset=CIFAR-10 epoch=90 train_loss=0.3377 val_accuracy=0.8034

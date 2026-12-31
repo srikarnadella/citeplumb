@@ -1,0 +1,10 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/realpapers.py a --repo rtdl-revisiting-models --tex 2106.11959/data/table_neural_networks.tex --work work-a
+95 numbers in the table, 92 reproduced from the raw files (3 not, left out)
+planted: {'invented': 10, 'correct': 46, 'one seed': 8, 'val not test': 7, 'wrong dataset': 8, 'wrong method': 13}
+search for the number        errors:  11 caught  35 passed   0 unsettled | correct:  46 passed   0 accused   0 unsettled |    0.0s $0.000
+                             passed errors by kind: {'val not test': 7, 'invented': 4, 'wrong dataset': 8, 'one seed': 3, 'wrong method': 13}
+citeplumb, tidy results.csv  errors:  46 caught   0 passed   0 unsettled | correct:  44 passed   0 accused   2 unsettled |    0.1s $0.000
+citeplumb, raw run folders   errors:  28 caught   0 passed  18 unsettled | correct:  11 passed   0 accused  35 unsettled |  147.1s $0.000
+citeplumb, raw, main runs    errors:  32 caught   0 passed  14 unsettled | correct:  29 passed   0 accused  17 unsettled |   58.8s $0.000
+citeplumb, raw, version ticked errors:  28 caught   0 passed  18 unsettled | correct:  29 passed   0 accused  17 unsettled |  270.3s $0.000

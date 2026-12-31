@@ -1,0 +1,15 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/synth.py --templates dev
+group  injected           n  flagged   ambig  traced  missed
+prose  correct          774    0.0%    0.0%  100.0%    0.0%
+prose  invented         208  100.0%    0.0%    0.0%    0.0%
+prose  wrong_dataset    201  100.0%    0.0%    0.0%    0.0%
+prose  wrong_metric     213  100.0%    0.0%    0.0%    0.0%
+prose  wrong_run        204  100.0%    0.0%    0.0%    0.0%
+table  correct         1189    0.0%    0.0%  100.0%    0.0%
+table  invented         293  100.0%    0.0%    0.0%    0.0%
+table  wrong_dataset    295  100.0%    0.0%    0.0%    0.0%
+table  wrong_metric     325   99.7%    0.0%    0.3%    0.0%
+table  wrong_run        298  100.0%    0.0%    0.0%    0.0%
+all    correct         1963    0.0%    0.0%  100.0%    0.0%
+all    errors          2037  100.0%    0.0%    0.0%    0.0%

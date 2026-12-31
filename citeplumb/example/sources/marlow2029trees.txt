@@ -1,0 +1,2 @@
+Canopy and Heat (a fictional paper written for this demo).
+This study counts bird species in city parks and does not measure temperature.

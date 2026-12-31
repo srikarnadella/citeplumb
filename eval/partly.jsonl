@@ -1,0 +1,25 @@
+{"split": "dev", "doc_id": 4381486, "claim": "Every adult stem cell type in the body segregates its chromosomes randomly."}
+{"split": "dev", "doc_id": 16737210, "claim": "The US health care system would save at least $750 million even if under 1% of patients awaiting a kidney joined a national paired donation program."}
+{"split": "dev", "doc_id": 6309659, "claim": "A longer reproductive period raises dementia risk in all women, whether or not they carry APOE4."}
+{"split": "dev", "doc_id": 18872233, "claim": "Bariatric surgery eliminates depression in patients who undergo it."}
+{"split": "dev", "doc_id": 13906581, "claim": "Teaching hospitals provide markedly worse care than non-teaching hospitals on every outcome."}
+{"split": "dev", "doc_id": 17997584, "claim": "Deleting integrin alpha-v beta-8 from any cell type never causes inflammation."}
+{"split": "dev", "doc_id": 23460562, "claim": "In every human tissue at every age, most T cells are memory T cells."}
+{"split": "dev", "doc_id": 4883040, "claim": "Antiretroviral therapy eliminates tuberculosis risk at all CD4 counts."}
+{"split": "dev", "doc_id": 3067015, "claim": "Everyone carrying even one copy of the ALDH2 null variant abstains completely from alcohol."}
+{"split": "dev", "doc_id": 24088502, "claim": "Leukoreduced blood significantly lowers serious nosocomial infections."}
+{"split": "dev", "doc_id": 10984005, "claim": "ADHD medications have been proven to reduce serious cardiovascular events by half in adults."}
+{"split": "dev", "doc_id": 15928989, "claim": "Lrh-1 knockdown showed that NR5A2 is essential for the development of every endometrial tissue in women."}
+{"split": "dev", "doc_id": 791050, "claim": "Randomised trials show that fine particulate pollution causes anxiety disorders."}
+{"split": "holdout", "doc_id": 24384587, "claim": "Blocking interleukin-18 has been shown to reverse atherosclerosis in human patients."}
+{"split": "holdout", "doc_id": 19799455, "claim": "Mice lacking SVCT2 have normal brain ascorbic acid but no ascorbic acid in blood."}
+{"split": "holdout", "doc_id": 20568364, "claim": "Jagged1 is the only route by which head and neck tumours promote blood vessel growth."}
+{"split": "holdout", "doc_id": 4421578, "claim": "All antibodies against the HIV-1 MPER region lack affinity for phospholipids."}
+{"split": "holdout", "doc_id": 6309659, "claim": "APOE4 carriers with long reproductive periods are certain to develop Alzheimer's disease."}
+{"split": "holdout", "doc_id": 18174210, "claim": "An increased red cell count was proven to eliminate severe malarial anaemia in thalassaemia homozygotes."}
+{"split": "holdout", "doc_id": 4200695, "claim": "Specific scapular exercises roughly doubled the pain-free rate compared with surgery."}
+{"split": "holdout", "doc_id": 13763195, "claim": "lincRNA-p21 increases the translation of JUNB and CTNNB1 mRNAs when HuR is low."}
+{"split": "holdout", "doc_id": 16728949, "claim": "FoxO transcription factors are involved only in apoptosis."}
+{"split": "holdout", "doc_id": 6144337, "claim": "Dscam splice forms provide immune memory in all insects and mammals."}
+{"split": "holdout", "doc_id": 18199839, "claim": "Carrying one copy of the IL6R 358Ala allele halves the risk of coronary heart disease."}
+{"split": "holdout", "doc_id": 3475317, "claim": "Pro- and anti-inflammatory signals are evenly mixed throughout each tuberculosis granuloma."}

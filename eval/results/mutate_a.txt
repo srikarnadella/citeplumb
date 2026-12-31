@@ -1,0 +1,8 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/mutate.py 2106.11959/main.tex rtdl-revisiting-models/output --rounds 4 --show 0
+219 table numbers confirmed as written
+  nudge   46 corrupted: {'wrong context': 43, 'not found': 3}
+  swap    46 corrupted: {'wrong context': 45, 'ambiguous': 1}
+  (42 swapped lines not counted: their cells could not be matched to claims)
+  columns swapped,  110 numbers now under another name: {'wrong context': 106, 'ambiguous': 3, 'not found': 1}
+  rows swapped,  269 numbers now under another name: {'ambiguous': 202, 'not found': 12, 'wrong context': 39, 'traced': 16}

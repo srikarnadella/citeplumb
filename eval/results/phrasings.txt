@@ -1,0 +1,19 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/phrasings.py
+number     n  traced  ambig flagged unread  sentence
+correct   93    100%     0%      0%     0%  {b} trails {a} by {v} points in accuracy on {d}.
+made up   86      0%     1%     99%     0%  {b} trails {a} by {v} points in accuracy on {d}.
+correct   90    100%     0%      0%     0%  Compared with {b}, {a} is {v} points higher in accuracy on {d}.
+made up   92      0%     0%    100%     0%  Compared with {b}, {a} is {v} points higher in accuracy on {d}.
+correct   90    100%     0%      0%     0%  On {d}, {a} outperforms {b} by {v} points in accuracy.
+made up   90      0%     0%    100%     0%  On {d}, {a} outperforms {b} by {v} points in accuracy.
+correct   97    100%     0%      0%     0%  {a} shows a {v}-point accuracy gain over {b} on {d}.
+made up   95      0%     0%    100%     0%  {a} shows a {v}-point accuracy gain over {b} on {d}.
+correct   95     99%     1%      0%     0%  The accuracy gap between {a} and {b} on {d} is {v} points.
+made up   91      0%     2%     98%     0%  The accuracy gap between {a} and {b} on {d} is {v} points.
+correct   99    100%     0%      0%     0%  {a} cuts latency by {v}% relative to {b} on {d}.
+made up  100      0%     0%    100%     0%  {a} cuts latency by {v}% relative to {b} on {d}.
+correct   97    100%     0%      0%     0%  On {d}, {a} is {v}% faster than {b} in latency.
+made up   99      0%     0%    100%     0%  On {d}, {a} is {v}% faster than {b} in latency.
+made up  100      1%     0%     99%     0%  {a} improves accuracy over {b} by {v} points on {d} and by {w} points on {e}.
+correct   88    100%     0%      0%     0%  {a} improves accuracy over {b} by {v} points on {d} and by {w} points on {e}.

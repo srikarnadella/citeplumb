@@ -1,0 +1,8 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/mutate.py 2203.05556/main.tex rtdl-num-embeddings/exp --rounds 4 --show 0
+470 table numbers confirmed as written
+  nudge   98 corrupted: {'wrong context': 97, 'ambiguous': 1}
+  swap    99 corrupted: {'wrong context': 98, 'not found': 1}
+  (76 swapped lines not counted: their cells could not be matched to claims)
+  columns swapped,  256 numbers now under another name: {'wrong context': 242, 'ambiguous': 14}
+  rows swapped,  386 numbers now under another name: {'ambiguous': 322, 'wrong context': 6, 'not found': 16, 'traced': 42}

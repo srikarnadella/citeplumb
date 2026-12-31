@@ -1,0 +1,47 @@
+# Output of eval/cites.py (haiku), copied from the session that ran it. Not rerun: it needs paid model calls.
+# Run on an earlier version of the code. Since then the judge's excerpt picking for long sources was rewritten;
+# these sources are abstracts, shorter than the 40,000 characters where excerpts start. The prompt is unchanged.
+
+## judged against abstracts, dev (2026-12-22T22:02 UTC)
+truth            n      supported         partly  not_supported  couldnt_check
+contradicted    12              0              0             12              0
+no_evidence     12              0              4              7              1
+overstated      13              0              5              8              0
+supported       12              6              5              1              0
+bad citations passed as supported: 0/37
+good citations flagged: 6/12
+couldn't check: 1/49
+reported cost: $0.0386 for 49 judgements
+
+## judged against abstracts, holdout (2026-12-22T22:05 UTC)
+truth            n      supported         partly  not_supported  couldnt_check
+contradicted    12              1              0             11              0
+no_evidence     12              0              2              8              2
+overstated      12              0              3              9              0
+supported       12              7              5              0              0
+bad citations passed as supported: 1/36
+good citations flagged: 5/12
+couldn't check: 2/48
+reported cost: $0.0372 for 48 judgements
+
+## from memory, title only (2026-12-23T03:09 UTC)
+== from memory, dev
+truth            n      supported         partly  not_supported  couldnt_check
+contradicted    12              0              0             11              1
+no_evidence     12              0              4              3              5
+overstated      13              0              1              8              4
+supported       12              2              7              0              3
+bad citations passed as supported: 0/37
+good citations flagged: 7/12
+couldn't check: 13/49
+reported cost: $0.0318 for 49 judgements
+== from memory, holdout
+truth            n      supported         partly  not_supported  couldnt_check
+contradicted    12              0              0              7              5
+no_evidence     12              0              0              3              9
+overstated      12              0              3              8              1
+supported       12              8              2              0              2
+bad citations passed as supported: 0/36
+good citations flagged: 2/12
+couldn't check: 17/48
+reported cost: $0.0307 for 48 judgements

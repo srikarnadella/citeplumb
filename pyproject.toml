@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "citeplumb"
+version = "0.1.0"
+description = "Check that cited sources support the sentences citing them, and trace every result number to the file it came from"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "citeplumb/ui/fonts/OFL-*.txt"]
+authors = [{ name = "Srikar Nadella" }]
+requires-python = ">=3.10"
+dependencies = ["pypdf>=4"]
+keywords = ["citations", "latex", "reproducibility", "mcp", "research"]
+
+[project.scripts]
+citeplumb = "citeplumb.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["citeplumb"]
+
+[dependency-groups]
+dev = ["pytest>=8", "reportlab>=4", "mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,60 @@
+/* results list: used by the app and by the downloaded report */
+:root{--accent:#2a3beb;--on-accent:#ffffff;--flood:#2a3beb;--overprint:#131a80}
+@media (prefers-color-scheme:dark){:root{--accent:#94a2ff;--on-accent:#14162b}}
+.results-head{padding:1.25rem 2rem 2rem}
+.results-head .row{margin-top:1.5rem}.results-head h2+.mute,.results-head h1+.mute{margin-top:.75rem;max-width:75ch}
+.results-head .mute+.mute{margin-top:.25rem;max-width:75ch}
+.map{border:0;padding-block:1rem 1.75rem}.map .strip{grid-template-columns:repeat(auto-fit,minmax(4rem,1fr))}.map .strip.dense{grid-template-columns:repeat(auto-fill,minmax(.625rem,1fr))}
+.ledger .cite{display:grid;grid-template-columns:10.5rem minmax(0,1fr) minmax(0,1fr);gap:0 2.5rem;padding:1.75rem 2rem}
+.where{display:block;margin-top:.5rem;color:var(--mute)}
+.cite.look .verdict{flex-direction:column;align-items:flex-start;gap:.6rem}.cite.look .verdict svg{width:2.75rem;height:2.75rem;margin-left:-2.75px}
+.cite .claim{line-height:1.5}
+.cite.look .claim{font-size:1.375rem;line-height:1.36;letter-spacing:-.012em}
+.cited{margin-top:.6rem;color:var(--mute);font-size:.875rem}
+.cite .claim code{color:var(--accent);font-size:.8em;font-weight:500;letter-spacing:0}
+.why{font-weight:700}.cite.fine{padding-block:1.25rem}.cite.fine .why{font-weight:400}
+/* the quote sits inside the citation's own brackets */
+blockquote{position:relative;margin:.75rem 0 .5rem;padding:.6rem 1.25rem;line-height:1.5;
+--b:var(--accent);background:linear-gradient(var(--b),var(--b)) 0 0/12px 3px,linear-gradient(var(--b),var(--b)) 0 100%/12px 3px,
+linear-gradient(var(--b),var(--b)) 100% 0/12px 3px,linear-gradient(var(--b),var(--b)) 100% 100%/12px 3px,
+linear-gradient(var(--b),var(--b)) 0 0/3px 100%,linear-gradient(var(--b),var(--b)) 100% 0/3px 100%;background-repeat:no-repeat}
+.cite.fine blockquote{font-size:.9375rem}
+blockquote.unfound{--b:var(--bad);text-decoration:line-through;text-decoration-color:var(--bad)}
+.unfound+.mute{color:var(--bad);font-weight:600}
+.none{padding:1.5rem 2rem}
+@media (max-width:60rem){.ledger .cite{grid-template-columns:9rem minmax(0,1fr)}.ledger .cite>:nth-child(3){grid-column:2;margin-top:1rem}}
+@media (max-width:44rem){.results-head{padding:1rem 1.25rem 1.5rem}
+.ledger .cite{grid-template-columns:minmax(0,1fr);gap:.9rem;padding:1.25rem}.ledger .cite>:nth-child(3){grid-column:1;margin:0}
+.ledger .cite>:first-child{display:flex;justify-content:space-between;align-items:center;gap:1rem}.cite .where{margin:0}.none{padding:1.25rem}
+.cite.look .verdict{flex-direction:row;align-items:center}.cite.look .verdict svg{width:1.75rem;height:1.75rem}.cite.look .claim{font-size:1.1875rem}}
+/* numbers */
+.ledger .num{position:relative;display:grid;grid-template-columns:10.5rem minmax(0,1fr) minmax(0,1fr);gap:0 2.5rem;padding:1.75rem 2rem}
+.num .claim{font-size:1.0625rem;line-height:1.8}
+.num.look .claim{font-size:1.375rem;line-height:1.75;letter-spacing:-.012em}
+.caption{font-size:.9375rem;color:var(--mute);margin-bottom:.35rem}
+.cellrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--line);padding:.35rem 0}
+.look .cellrow{font-size:1.1875rem}
+.cellrow mark{flex:none}
+mark{color:var(--c);background:color-mix(in srgb,var(--c) 7%,transparent);font-weight:750;padding:.1rem .3rem;border-bottom:2px solid var(--c)}
+mark.v-warn{border-bottom-style:dashed}mark.v-unsure{border-bottom-style:dotted}mark.v-good{border-bottom-width:1px}
+.finding+.finding{border-top:1px dashed var(--line);margin-top:1rem;padding-top:1rem}
+.finding-head{display:flex;flex-wrap:wrap;align-items:center;gap:0 .75rem}
+.finding-head b{margin-left:auto;font-size:1.375rem;font-weight:800;letter-spacing:-.02em}
+.num.look .verdict svg{width:1.75rem;height:1.75rem}
+.look .finding>p{margin-top:.35rem}
+/* where a value sits: its cell, then the way to it */
+.src{display:grid;grid-template-columns:6.5rem minmax(0,1fr);margin-top:.75rem;border:1px solid var(--line);background:var(--sheet)}
+.src>b{display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);font:600 .9375rem/1.3 var(--mono);padding:.5rem .25rem;text-align:center;overflow-wrap:anywhere}
+.src>div{padding:.5rem .75rem;min-width:0}
+.src .lead{font-size:.8125rem;color:var(--mute)}
+.src code{display:block}
+.src.expected{border-style:dashed;background:none}
+/* a traced number needs no action: one line for each place it came from */
+.fine .finding{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 1rem;padding:0;margin:0;border:0}
+.fine .finding+.finding{margin-top:.6rem}
+.fine .finding-head{flex-wrap:nowrap;align-self:start;gap:.5rem}.fine .finding-head b{margin:0;font-size:1rem}
+.fine .from{padding-top:.1rem;min-width:0}.fine .from+.from,.fine .note{grid-column:2}
+.fine .from .mute{display:block}.fine .from b{font:600 .8125rem/1.5 var(--mono);margin-right:.4rem}
+.num.fine{padding-block:1.1rem}
+@media (max-width:60rem){.ledger .num{grid-template-columns:minmax(0,1fr);gap:.75rem}.traces{display:none}}
+@media (max-width:44rem){.ledger .num{padding:1.25rem}.num.look .claim{font-size:1.1875rem}}

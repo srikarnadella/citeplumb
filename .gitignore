@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+citeplumb-report/
+dist/
+.DS_Store

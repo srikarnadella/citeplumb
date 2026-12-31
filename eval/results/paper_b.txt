@@ -1,0 +1,10 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/realpapers.py b --repo rtdl-num-embeddings --tex 2203.05556/data/table_dl_gbdt.tex --work work-b
+187 numbers in the table, 170 reproduced from the raw files (17 not, left out)
+planted: {'correct': 85, 'val not test': 19, 'other config': 15, 'wrong method': 14, 'wrong dataset': 10, 'one seed': 8, 'invented': 19}
+search for the number        errors:  16 caught  69 passed   0 unsettled | correct:  85 passed   0 accused   0 unsettled |    0.0s $0.000
+                             passed errors by kind: {'val not test': 19, 'other config': 15, 'wrong method': 14, 'wrong dataset': 10, 'invented': 6, 'one seed': 5}
+citeplumb, tidy results.csv  errors:  68 caught   0 passed  17 unsettled | correct:   0 passed   0 accused  85 unsettled |    0.2s $0.000
+citeplumb, raw run folders   errors:  52 caught   0 passed  33 unsettled | correct:   0 passed   0 accused  85 unsettled |   82.1s $0.000
+citeplumb, raw, main runs    errors:  71 caught   0 passed  14 unsettled | correct:  84 passed   0 accused   1 unsettled |   12.5s $0.000
+citeplumb, raw, version ticked errors:  56 caught   0 passed  29 unsettled | correct:  84 passed   0 accused   1 unsettled |  104.3s $0.000

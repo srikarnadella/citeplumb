@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citeplumb: check a paper's citations and numbers</title>
+<meta name="description" content="A local tool that shows the passage each citation rests on, and the file and row each result number came from.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Citeplumb: where did that citation and that number come from?</h1>
+<p>Citeplumb reads your draft beside its sources and results files. It shows the passage each citation rests on, and the file and row each number came from. It runs on your computer. This page does not run it; it shows a recorded example.</p>
+<p>It is early. It can confirm a wrong number, and some layouts of results folders leave right ones unsettled.</p>
+<p><a href="https://github.com/srikarnadella/citeplumb">Code on GitHub</a></p>
+
+<h2>A real number, in the wrong place</h2>
+<p>From the bundled example. The paper, its results and the error are invented; the verdict is what the number check returns.</p>
+<!-- example:start -->
+<div class="pair">
+<div><h3>What the paper says</h3>
+<p>Our method achieves a test accuracy of <b>85.2%</b> on CIFAR-10.</p></div>
+<div><h3>Verdict: wrong context</h3>
+<p>value exists, but not for split=test</p></div>
+</div>
+<p>The number is in the results, on the first line of the training log, as validation accuracy:</p>
+<pre tabindex="0"><code>model=ours dataset=CIFAR-10 epoch=90 train_loss=0.2143 val_accuracy=0.8519</code></pre>
+<!-- example:end -->
+<img src="results.png" width="960" height="800" alt="The local app's report for the bundled example: a list of claims marked as needing a look, unsettled or holding up.">
+
+<h2>How it works</h2>
+<p>For citations, a model reads the source and must quote the passage it relies on, and Citeplumb checks that the quote is there. For numbers there is no model: each one is matched by rule to your CSV, JSON and log files.</p>
+
+<h2>Results</h2>
+<p>"Errors let through" means a wrong item that came back as supported or traced. Errors neither flagged nor let through came back unsettled. The two real papers are from one research group, we planted the errors, and both were also used to fix the tool. The test script supplied the names the paper uses and a short caption for each table, and left out 20 of 282 cells it could not reproduce. Claude given the same table and data did better on this test. The citation rows were run with Haiku on an earlier version and not rerun, on SciFact claims plus 25 we wrote, treating each abstract as the full text. On that small set, reading the abstract flagged 69 of 73 errors against 48 from memory, though it let 1 through and memory none.</p>
+<!-- results:start -->
+<table>
+<thead><tr><th scope="col">Test</th><th scope="col">Errors flagged</th><th scope="col">Errors let through</th><th scope="col">Correct items flagged</th><th scope="col">Correct items confirmed</th><th scope="col">Run</th></tr></thead>
+<tbody>
+<tr><td data-label="Test">Citations: model reads the abstract</td><td data-label="Errors flagged">69 of 73</td><td data-label="Errors let through">1 of 73</td><td data-label="Correct items flagged">11 of 24</td><td data-label="Correct items confirmed">13 of 24</td><td data-label="Run">2026-12-22, earlier version</td></tr>
+<tr><td data-label="Test">For comparison, model answering from memory</td><td data-label="Errors flagged">48 of 73</td><td data-label="Errors let through">0 of 73</td><td data-label="Correct items flagged">9 of 24</td><td data-label="Correct items confirmed">10 of 24</td><td data-label="Run">2026-12-23, earlier version</td></tr>
+<tr><td data-label="Test">Numbers, synthetic drafts in held-back wording</td><td data-label="Errors flagged">93.3% of 1985</td><td data-label="Errors let through">0.1% of 1985</td><td data-label="Correct items flagged">0.0% of 2015</td><td data-label="Correct items confirmed">88.3% of 2015</td><td data-label="Run">2026-12-31</td></tr>
+<tr><td data-label="Test">Numbers, two real papers: one CSV with every setting</td><td data-label="Errors flagged">114 of 131</td><td data-label="Errors let through">0 of 131</td><td data-label="Correct items flagged">0 of 131</td><td data-label="Correct items confirmed">44 of 131</td><td data-label="Run">2026-12-31</td></tr>
+<tr><td data-label="Test">Numbers, two real papers: run folders, reported runs only</td><td data-label="Errors flagged">103 of 131</td><td data-label="Errors let through">0 of 131</td><td data-label="Correct items flagged">0 of 131</td><td data-label="Correct items confirmed">113 of 131</td><td data-label="Run">2026-12-31</td></tr>
+<tr><td data-label="Test">Numbers, two real papers: run folders, everything</td><td data-label="Errors flagged">80 of 131</td><td data-label="Errors let through">0 of 131</td><td data-label="Correct items flagged">0 of 131</td><td data-label="Correct items confirmed">11 of 131</td><td data-label="Run">2026-12-31</td></tr>
+<tr><td data-label="Test">Numbers, two real papers: run folders, reported version ticked</td><td data-label="Errors flagged">84 of 131</td><td data-label="Errors let through">0 of 131</td><td data-label="Correct items flagged">0 of 131</td><td data-label="Correct items confirmed">113 of 131</td><td data-label="Run">2026-12-31</td></tr>
+<tr><td data-label="Test">Numbers, two real papers: for comparison, searching the results for the value</td><td data-label="Errors flagged">27 of 131</td><td data-label="Errors let through">104 of 131</td><td data-label="Correct items flagged">0 of 131</td><td data-label="Correct items confirmed">131 of 131</td><td data-label="Run">2026-12-31</td></tr>
+<tr><td data-label="Test">Numbers, two real papers: for comparison, Claude Sonnet given the table and one CSV</td><td data-label="Errors flagged">131 of 131</td><td data-label="Errors let through">0 of 131</td><td data-label="Correct items flagged">0 of 131</td><td data-label="Correct items confirmed">131 of 131</td><td data-label="Run">2026-12-23, earlier version</td></tr>
+</tbody>
+</table>
+<!-- results:end -->
+<!-- whole:start -->
+<p>On the two whole papers, with the raw results folders and no names file, the check marked 219 of 260 numbers as traced on one and 470 of 589 on the other. There is no answer key for these, so this shows coverage, not accuracy. It marked 5 on the first and 23 on the second as wrong context or not found. Numbers it skips, such as years and settings, are not in these totals.</p>
+<!-- whole:end -->
+
+<h2>Known limits</h2>
+<ul>
+<!-- leaks:start -->
+<li>Planted errors can still be confirmed. On the two whole papers, 0 of 289 changed values, 0 of 366 numbers under swapped column headings and 58 of 655 numbers under swapped row labels still came back as traced. Changed values were drawn only from table numbers the check had already traced, and swapped lines whose cells could not be matched are not counted.</li>
+<!-- leaks:end -->
+<li>It is not proof. Models can be wrong both ways, a real quote only shows the words are in the source, and "traced" only means consistent with that cell.</li>
+<li>No paywalled papers or scanned PDFs, no figures or notebooks, and complex tables may be misread.</li>
+<li>It does not check that a reference exists or that its details are right.</li>
+<li>It cannot tell whether your results files are right.</li>
+</ul>
+
+<h2>Run it</h2>
+<p>You need <a href="https://docs.astral.sh/uv/">uv</a>. Checking citations also needs Claude Code, signed in, and sends your citing sentences and the source text to Claude. Checking numbers sends nothing.</p>
+<pre tabindex="0"><code>git clone https://github.com/srikarnadella/citeplumb
+cd citeplumb
+uv run citeplumb</code></pre>
+</main>
+<footer>
+<p>By Srikar Nadella. MIT license.</p>
+<p>Related work by me: <a href="https://github.com/srikarnadella/claimed-vs-done-read-coverage">Claimed vs. Done</a>, on whether an AI agent read the files it says it reviewed.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/synth.py --templates holdout
+group  injected           n  flagged   ambig  traced  missed
+prose  correct          823    0.0%   28.7%   71.3%    0.0%
+prose  invented         209   95.2%    4.8%    0.0%    0.0%
+prose  wrong_dataset    182   79.7%   20.3%    0.0%    0.0%
+prose  wrong_metric     189   82.5%   17.5%    0.0%    0.0%
+prose  wrong_run        197   73.6%   26.4%    0.0%    0.0%
+table  correct         1192    0.0%    0.0%  100.0%    0.0%
+table  invented         294  100.0%    0.0%    0.0%    0.0%
+table  wrong_dataset    313   99.7%    0.0%    0.3%    0.0%
+table  wrong_metric     299  100.0%    0.0%    0.0%    0.0%
+table  wrong_run        302  100.0%    0.0%    0.0%    0.0%
+all    correct         2015    0.0%   11.7%   88.3%    0.0%
+all    errors          1985   93.3%    6.6%    0.1%    0.0%

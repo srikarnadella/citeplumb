@@ -1,0 +1,3 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/wholepaper.py 2106.11959/main.tex rtdl-revisiting-models/output
+260 numbers checked: {'ambiguous': 36, 'not found': 2, 'traced': 219, 'wrong context': 3}

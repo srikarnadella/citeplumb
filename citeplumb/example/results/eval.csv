@@ -1,0 +1,5 @@
+method,dataset,accuracy,f1,latency_ms
+baseline,CIFAR-10,0.7912,0.7744,12.4
+ours,CIFAR-10,0.8423,0.8301,15.8
+baseline,SVHN,0.8810,0.8655,12.6
+ours,SVHN,0.9137,0.9012,16.1

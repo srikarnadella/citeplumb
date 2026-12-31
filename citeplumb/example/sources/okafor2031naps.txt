@@ -1,0 +1,4 @@
+Naps and Word Recall (a fictional study written for this demo).
+We tested 120 adults. Participants who took a twenty-minute nap recalled
+signifi-
+cantly more words from the list than participants who stayed awake.

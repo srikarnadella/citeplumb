@@ -1,0 +1,4 @@
+We evaluate the method on three datasets. The proposed estimator reduces mean
+squared error by 12 percent com-
+pared with the base-
+line, and it is eﬃcient on small samples.

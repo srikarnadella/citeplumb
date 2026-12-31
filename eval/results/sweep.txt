@@ -1,0 +1,8 @@
+# run 2026-12-31 UTC, no model calls
+# uv run python eval/sweep.py
+90 epochs, one run
+  reported    40  traced  62.5%  ambiguous  37.5%  flagged   0.0%
+  made up    400  traced   0.8%  ambiguous  21.5%  flagged  77.8%
+12 unnamed run folders
+  reported    40  traced   0.0%  ambiguous 100.0%  flagged   0.0%
+  made up    400  traced   0.0%  ambiguous   7.2%  flagged  92.8%

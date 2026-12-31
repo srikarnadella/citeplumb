@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>citeplumb</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/press.css">
+<link rel="stylesheet" href="/ledger.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="sheet">
+<header class="top flood">
+  <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h6v3H5v14h3v3H2zM22 2h-6v3h3v14h-3v3h6zM11 2h2v10h2v2l-3 5-3-5v-2h2z"/></svg>citeplumb</span>
+  <button type="button" id="quit" class="link">Quit</button>
+</header>
+<main>
+  <noscript><p class="band notice bad">citeplumb needs JavaScript.</p></noscript>
+
+  <section class="stage flood runs" id="hero" aria-labelledby="hero-h">
+    <div class="say">
+      <h1 id="hero-h">Check every citation.<br>Trace every number.</h1>
+      <p class="lede">citeplumb reads the sources you cite, and follows each result back to the row it came from.</p>
+      <div class="row">
+        <button type="button" id="example" class="btn">Try the example</button>
+        <span class="mute">Uses no Claude calls.</span>
+      </div>
+    </div>
+    <figure class="specimen trail" id="specimen" aria-label="One result from the example">
+      <p>Our method achieves a test accuracy of <b>85.2%</b> on CIFAR-10.</p>
+      <div class="numeral" id="numeral"></div>
+      <div class="place" id="place"><div><span>train.log</span>line 1</div><div class="here"><span>val_accuracy</span>0.8519</div><div><span>epoch</span>90</div></div>
+      <div class="found"><span class="stamp" id="stamp">Wrong context</span><span class="label">Validation, not test.</span></div>
+    </figure>
+    <canvas id="plate" aria-hidden="true"></canvas>
+  </section>
+
+  <div id="error" class="band notice bad" role="alert" tabindex="-1" hidden></div>
+
+  <section id="add" class="band cells" aria-label="Add your files">
+    <label class="cell drop" id="paper-drop">
+      <input type="file" id="paper-input" multiple accept=".tex,.latex,.ltx,.md,.markdown,.bib,.json">
+      <h2>Your paper</h2>
+      <span class="mute">The .tex or .md file, and its .bib.</span>
+      <span class="slot">Drop here, or <u>choose files</u></span>
+      <ul id="paper-list" class="files"></ul>
+    </label>
+    <label class="cell drop" id="source-drop">
+      <input type="file" id="source-input" multiple accept=".pdf,.txt,.md">
+      <h2>Sources it cites</h2>
+      <span class="mute">For the citations. PDF or text, named by key, such as <code>smith2020.pdf</code>.</span>
+      <span class="slot">Drop here, or <u>choose files</u></span>
+      <ul id="source-list" class="files"></ul>
+    </label>
+    <div class="cell drop" id="result-drop">
+      <h2>Your results</h2>
+      <span class="mute">For the numbers. The folder they came from: CSV, TSV, JSON, JSONL or logs.</span>
+      <span class="slot">Drop here, or <button type="button" class="link" id="pick-folder">choose a folder</button> or <button type="button" class="link" id="pick-files">files</button></span>
+      <ul id="result-list" class="files"></ul>
+      <input type="file" id="folder-input" webkitdirectory hidden>
+      <input type="file" id="result-input" multiple accept=".csv,.tsv,.json,.jsonl,.log,.txt,.out" hidden>
+    </div>
+    <button type="button" id="clear" class="link" hidden>Remove all files</button>
+  </section>
+
+  <section id="plan" class="band" aria-labelledby="plan-h" hidden>
+    <div class="plan-main">
+      <h2 id="plan-h" tabindex="-1">What to check</h2>
+      <label class="check pick"><input type="checkbox" id="do-cites"> <span><strong>Citations</strong> <span id="cites-text"></span></span></label>
+      <label class="check pick"><input type="checkbox" id="do-numbers"> <span><strong>Numbers</strong> <span id="numbers-text"></span></span></label>
+      <fieldset id="versions" aria-describedby="versions-help" hidden>
+        <legend>Which of these does your paper report?</legend>
+        <p class="mute" id="versions-help">Your results hold more than one version of the same numbers. Tick the folders the paper uses. Where a ticked folder sits beside others, only it is read. With nothing ticked, everything is read.</p>
+        <div id="version-list"></div>
+      </fieldset>
+      <button type="button" id="run" class="btn">Check the paper</button>
+      <ul id="notes"></ul>
+    </div>
+    <div class="plan-side" id="plan-side">
+      <div id="missing"></div>
+      <label class="check" id="fetch-row"><input type="checkbox" id="fetch" checked> <span id="fetch-text"></span></label>
+      <details>
+        <summary>Settings</summary>
+        <div class="settings">
+          <label>Model
+            <select id="model">
+              <option value="haiku">Haiku (cheapest)</option>
+              <option value="sonnet">Sonnet</option>
+              <option value="opus">Opus (most careful, costs most)</option>
+            </select>
+          </label>
+          <label>Most Claude calls <input type="number" id="max-calls" min="0" max="1000" value="20"></label>
+          <label id="main-row">Main file <select id="main"></select></label>
+        </div>
+      </details>
+      <p class="mute" id="privacy">For citations, your citing sentences and the source text (excerpts, if long) are sent to Claude under your own account. Numbers are checked on this computer only.</p>
+    </div>
+  </section>
+
+  <div id="claude" class="band notice" role="status" hidden></div>
+
+  <section id="progress" class="stage full flood" aria-labelledby="progress-h" hidden>
+    <div class="say">
+      <h2 id="progress-h" class="headline" tabindex="-1">Checking the paper</h2>
+      <progress id="bar" max="1" value="0" aria-labelledby="progress-h"></progress>
+      <p id="current" role="status"></p>
+      <button type="button" id="stop">Stop</button>
+    </div>
+    <div class="specimen held lines" id="lines"></div>
+    <canvas id="progress-plate" aria-hidden="true"></canvas>
+  </section>
+
+  <section id="results" aria-labelledby="results-h" hidden>
+    <div class="results-head flood runs">
+      <h2 id="results-h" class="headline" tabindex="-1">Results</h2>
+      <p id="covered" class="covered"></p>
+      <p id="demo" class="mute" hidden><strong>Example.</strong> The citation verdicts are scripted sample data about invented papers; no model was called. The numbers were really traced.</p>
+      <p id="caveat" class="mute"></p>
+      <ul id="warnings"></ul>
+      <div class="row">
+        <button type="button" id="save-html" class="btn">Download report</button>
+        <button type="button" id="save-json">Download JSON</button>
+        <button type="button" id="change">Change files</button>
+        <button type="button" id="again">Check another paper</button>
+      </div>
+    </div>
+    <div class="band map"><ol class="strip" id="strip" aria-hidden="true"></ol></div>
+    <div id="filters" class="band tabs six" role="group" aria-label="Show results"></div>
+    <div id="cards" class="ledger"></div>
+  </section>
+
+  <details class="band" id="help">
+    <summary>What the verdicts mean, and what this cannot catch</summary>
+    <div class="help">
+      <p><strong>Citations</strong> are judged by a model from the text of the source. A quote that was found only shows that the words are there. "Couldn't check" is not a pass. No paywalled papers, no scanned PDFs, and figures or tables in a source are often missed.</p>
+      <p><strong>Numbers</strong> are matched by rule, without a model. Traced means consistent with that cell, not proven correct. Wrong context means the value belongs to another run, dataset, split or metric than the sentence says. Ambiguous means the text does not say which result it is.</p>
+      <p>Most small whole numbers, years and settings are skipped. Runs named differently in the results and in the text cannot be connected, and wrong results files are not noticed.</p>
+    </div>
+  </details>
+</main>
+</div>
+<script src="/press.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

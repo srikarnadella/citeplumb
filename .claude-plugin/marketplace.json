@@ -1,0 +1,6 @@
+{
+  "name": "citeplumb",
+  "description": "Check the citations and result numbers in a paper",
+  "owner": { "name": "Srikar Nadella" },
+  "plugins": [{ "name": "citeplumb", "source": "./" }]
+}
