@@ -149,7 +149,6 @@ def html_table(header: list[str], body: list[list[str]]) -> str:
 
 def build_blocks() -> dict[str, dict[str, str]]:
     body, x, e = rows(), example(), html.escape
-    before, _, after = x["sentence"].partition("85.2%")
     return {
         "README.md": {
             "results": md_table(HEADER, body),
@@ -160,13 +159,7 @@ def build_blocks() -> dict[str, dict[str, str]]:
         "docs/index.html": {
             "results": html_table(HEADER, body),
             "whole": f"<p>{e(whole_papers())}</p>",
-            "leaks": f"<li>{e(leaks())}</li>",
-            "example": (
-                f'<div class="pair">\n<div><h3>What the paper says</h3>\n<p>{e(before)}<b>85.2%</b>{e(after)}</p></div>\n'
-                f'<div><h3>Verdict: {e(x["verdict"])}</h3>\n<p>{e(x["reason"])}</p></div>\n</div>\n'
-                f"<p>The number is in the results, on the first line of the training log, as validation accuracy:</p>\n"
-                f'<pre tabindex="0"><code>{e(x["log"])}</code></pre>'
-            ),
+            "leaks": "<li><b>{}.</b>{}</li>".format(*e(leaks()).split(".", 1)),
         },
     }
 

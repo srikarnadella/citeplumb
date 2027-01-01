@@ -219,7 +219,8 @@ agents: did the agent read the files it says it reviewed?
 ## License
 
 [MIT](LICENSE). The bundled fonts, Schibsted Grotesk and Martian Mono, are under the SIL Open Font License 1.1
-(`citeplumb/ui/fonts/`).
+(`citeplumb/ui/fonts/`). The project page also uses KaTeX's fonts (MIT, `docs/assets/fonts/`). Its engraved hand was drawn
+by a program from a CC0 MakeHuman model.
 
 `eval/partly.jsonl` is not under the MIT license: its claims are adapted from [SciFact](https://github.com/allenai/scifact)
 and stay under SciFact's CC BY-NC license.
