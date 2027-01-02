@@ -49,7 +49,7 @@ def paper_rows() -> list[list[str]]:
         caught, passed, unsure, confirmed, accused, open_ = total
         errors, correct = caught + passed + unsure, confirmed + accused + open_
         out.append([f"Numbers, two real papers: {label}", f"{caught} of {errors}", f"{passed} of {errors}", f"{accused} of {correct}",
-                    f"{confirmed} of {correct}", run_date(texts[0])])  # fmt: skip
+                    f"{confirmed} of {correct}", f"{run_date(texts[0])}, current version"])  # fmt: skip
     return out
 
 

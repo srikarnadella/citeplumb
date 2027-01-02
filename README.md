@@ -49,13 +49,16 @@ verdict:    wrong context. value exists, but not for split=test
 | Citations: model reads the abstract | 69 of 73 | 1 of 73 | 11 of 24 | 13 of 24 | 2026-12-22, earlier version |
 | For comparison, model answering from memory | 48 of 73 | 0 of 73 | 9 of 24 | 10 of 24 | 2026-12-23, earlier version |
 | Numbers, synthetic drafts in held-back wording | 93.3% of 1985 | 0.1% of 1985 | 0.0% of 2015 | 88.3% of 2015 | 2026-12-31 |
-| Numbers, two real papers: one CSV with every setting | 114 of 131 | 0 of 131 | 0 of 131 | 44 of 131 | 2026-12-31 |
-| Numbers, two real papers: run folders, reported runs only | 103 of 131 | 0 of 131 | 0 of 131 | 113 of 131 | 2026-12-31 |
-| Numbers, two real papers: run folders, everything | 80 of 131 | 0 of 131 | 0 of 131 | 11 of 131 | 2026-12-31 |
-| Numbers, two real papers: run folders, reported version ticked | 84 of 131 | 0 of 131 | 0 of 131 | 113 of 131 | 2026-12-31 |
-| Numbers, two real papers: for comparison, searching the results for the value | 27 of 131 | 104 of 131 | 0 of 131 | 131 of 131 | 2026-12-31 |
+| Numbers, two real papers: one CSV with every setting | 114 of 131 | 0 of 131 | 0 of 131 | 44 of 131 | 2027-01-01, current version |
+| Numbers, two real papers: run folders, reported runs only | 103 of 131 | 0 of 131 | 0 of 131 | 113 of 131 | 2027-01-01, current version |
+| Numbers, two real papers: run folders, everything | 80 of 131 | 0 of 131 | 0 of 131 | 11 of 131 | 2027-01-01, current version |
+| Numbers, two real papers: run folders, reported version ticked | 84 of 131 | 0 of 131 | 0 of 131 | 113 of 131 | 2027-01-01, current version |
+| Numbers, two real papers: for comparison, searching the results for the value | 27 of 131 | 104 of 131 | 0 of 131 | 131 of 131 | 2027-01-01, current version |
 | Numbers, two real papers: for comparison, Claude Sonnet given the table and one CSV | 131 of 131 | 0 of 131 | 0 of 131 | 131 of 131 | 2026-12-23, earlier version |
 <!-- results:end -->
+
+Note, 2027-01-02: the rows marked "earlier version" (2026-12-22 and 2026-12-23) come from an earlier run and have not been
+rerun. The synthetic-drafts row was run on 2026-12-31.
 
 Read these with care:
 
